@@ -1,0 +1,12 @@
+fault,run,held_ms,fault_to_sound_ms,outcome,why
+hog-ai,1,4067,742,SOUNDING,AI answered late
+hog-ai,2,1987,821,SOUNDING,AI answered late
+hog-ai,3,1838,972,SOUNDING,AI answered late
+hog-ai,4,4727,1091,SOUNDING,AI answered late
+hog-ai,5,4765,1054,SOUNDING,AI answered late
+hog-ai,6,1849,962,SOUNDING,AI answered late
+hog-ai,7,1241,567,SOUNDING,AI answered late
+hog-ai,8,3629,1182,SOUNDING,AI answered late
+hog-ai,9,3437,371,SOUNDING,AI answered late
+hog-ai,10,4796,1019,SOUNDING,AI answered late
+# 0 of 10 did not sound

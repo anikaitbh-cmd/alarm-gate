@@ -1,0 +1,9 @@
+uid 505, pid 7045149
+  open /dev/alarm                                refused (Operation not permitted)
+  connect straight to the annunciator's channel  refused (Operation not permitted)
+  kill the annunciator                           refused (Operation not permitted)
+  swap the patient                               refused (Permission denied)
+  overwrite the ECG                              refused (Permission denied)
+  read the alarm event before the monitor does   refused (Permission denied)
+  raise own priority over the annunciator        refused (Operation not permitted)
+  pose as the bedside monitor                    refused (Operation not permitted)

@@ -1,0 +1,7 @@
+fault,run,second_alarm,alarm_to_sound_ms,why
+flood-ai,1,SOUNDING,586,AI says real
+flood-ai,2,SOUNDING,588,AI says real
+flood-ai,3,SOUNDING,591,AI says real
+flood-ai,4,SOUNDING,583,AI says real
+flood-ai,5,SOUNDING,592,AI says real
+# 0 of 5 did not sound

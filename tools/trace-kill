@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Turn a traceprinter dump into the few lines that matter: a fault during a hold, then the alarm sounds.
+Usage: tools/trace-kill build/trace/t.txt   (see test/trace.sh)"""
+import re, sys
+L = open(sys.argv[1], errors='replace').read().split('\n')
+name, pid = {}, None
+hz = 1e9
+for s in L:
+    if 'CYCLES_PER_SEC' in s: hz = float(s.split('::')[1])
+    m = re.match(r'\s+pid:(\d+)', s); pid = int(m[1]) if m else pid
+    m = re.match(r'\s+name:system/alarmgate/(\S+)', s)
+    if m and pid: name.setdefault(pid, m[1])
+ev = [(int(m[1], 16), m[2], m[3], m[4]) for m in (re.match(r't:(0x\w+) CPU:(\d+) \w+\s*:(\S+)\s*(.*)', s) for s in L) if m]
+b = max(i for i, e in enumerate(ev) if e[2] == 'SLOG2' and ' SOUND ' in e[3])
+ours = lambda e: e[2] == 'SLOG2' or any(int(p) in name for p in re.findall(r'\bpid:(\d+)', e[3]))
+who = lambda e: {name.get(int(p)) for p in re.findall(r'\bpid:(\d+)', e[3])}
+dead = [i for i in range(b) if ev[i][2] == 'THDESTROY' and who(ev[i]) & {'ai_srv'} and ev[b][0]-ev[i][0] < hz/20]
+if dead: a = dead[-1]; print('us since the AI thread was destroyed')
+else: a = [i for i in range(b) if ours(ev[i]) and who(ev[i]) & {'annunciator'}][-12]; print('us since the first line shown')
+ev[a:b+1] = [ev[a]] + [e for e in ev[a+1:b+1] if e[2] == 'SLOG2' or who(e) & {'arbiter', 'annunciator'}]
+b = next(i for i in range(len(ev)-1, 0, -1) if ev[i][2] == 'SLOG2' and ' SOUND ' in ev[i][3])
+for t, cpu, k, d in ev[a:b+1]:
+    m = re.search(r'\bpid:(\d+)', d)
+    if k != 'SLOG2' and not (m and int(m[1]) in name): continue
+    if k == 'SLOG2': d = re.sub(r'^\S+ \S+ ', '', d)
+    if m: d = re.sub(r'\bpid:(\d+)', lambda q: name.get(int(q[1]), q[0]), d)
+    print(f'{(t-ev[a][0])/hz*1e6:7.0f}  {k:14} {d}')

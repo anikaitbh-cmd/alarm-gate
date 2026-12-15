@@ -1,0 +1,11 @@
+First alarm after a fresh boot, while a hijacked AI (ai_t) spins 4 threads at priority 29 on 2 cores. Alarm to sound, ms.
+Found by accident at 18060 ms (20 s hog: silent until the hog ended).
+
+hog 14 s, as found                                12041 12077 12059
+hog 14 s, after mlockall only (wrong guess)       11994 12013 12007 12016 12019
+hog 14 s, logger registered at startup (the fix)    805   806   805   805   802   803
+build of 12/11 (test/hog_boot.sh 3)                 804   804   802
+final build 12/15 (test/hog_boot.sh 3)              802   804   802
+
+Cause: the annunciator registered with the system logger on its first log line, i.e. on its first alarm. Registering waits
+on the logger service, the hog starved it, and the alarm waited behind it.

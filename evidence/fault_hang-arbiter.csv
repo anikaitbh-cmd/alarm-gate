@@ -1,0 +1,27 @@
+fault,run,held_ms,fault_to_sound_ms,outcome,why
+hang-arbiter,1,4057,956,SOUNDING,lease ran out
+hang-arbiter,2,1984,1028,SOUNDING,lease ran out
+hang-arbiter,3,1835,1186,SOUNDING,lease ran out
+hang-arbiter,4,4726,1176,SOUNDING,lease ran out
+hang-arbiter,5,4766,1137,SOUNDING,lease ran out
+hang-arbiter,6,1855,1166,SOUNDING,lease ran out
+hang-arbiter,7,1239,771,SOUNDING,lease ran out
+hang-arbiter,8,3643,1384,SOUNDING,lease ran out
+hang-arbiter,9,3436,591,SOUNDING,lease ran out
+hang-arbiter,10,4802,1101,SOUNDING,lease ran out
+hang-arbiter,11,3473,528,SOUNDING,lease ran out
+hang-arbiter,12,4491,524,SOUNDING,lease ran out
+hang-arbiter,13,805,1199,SOUNDING,lease ran out
+hang-arbiter,14,3772,1243,SOUNDING,lease ran out
+hang-arbiter,15,1449,553,SOUNDING,lease ran out
+hang-arbiter,16,4755,1148,SOUNDING,lease ran out
+hang-arbiter,17,3320,697,SOUNDING,lease ran out
+hang-arbiter,18,3907,1110,SOUNDING,lease ran out
+hang-arbiter,19,3365,648,SOUNDING,lease ran out
+hang-arbiter,20,3778,1245,SOUNDING,lease ran out
+hang-arbiter,21,5194,708,SOUNDING,lease ran out
+hang-arbiter,22,1209,794,SOUNDING,lease ran out
+hang-arbiter,23,3219,781,SOUNDING,lease ran out
+hang-arbiter,24,2036,972,SOUNDING,lease ran out
+hang-arbiter,25,3085,993,SOUNDING,lease ran out
+# 0 of 25 did not sound

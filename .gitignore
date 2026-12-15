@@ -1,0 +1,11 @@
+build/
+data/*
+!data/long.txt
+vm/img/
+vm/id
+vm/id.pub
+vm/*.pid
+vm/*.log
+test/*_host
+test/*_qnx
+__pycache__/

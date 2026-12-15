@@ -1,0 +1,14 @@
+us since the first line shown
+      0  SND_MESSAGE    rcvid:0x00000004 annunciator
+     35  THRUNNING      annunciator tid:1 priority:45 policy:1
+     61  REC_MESSAGE    rcvid:0x00000004 annunciator
+    165  THREADY        annunciator tid:1 priority:45 policy:1
+    264  THRUNNING      annunciator tid:1 priority:45 policy:1
+    287  THRECEIVE      annunciator tid:1 priority:45 policy:1
+   3064  TIMER          annunciator tid:0 timer_id:0 flags:0x00000011 ACTIVE TARGET_PROCESS
+   3096  SND_PULSE_EXE  scoid:0x00010001 annunciator
+   3114  THREADY        annunciator tid:1 priority:45 policy:1
+   3155  THRUNNING      annunciator tid:1 priority:45 policy:1
+   3187  REC_PULSE      scoid:0x00010001 annunciator
+   3211  SND_MESSAGE    rcvid:0x00000004 annunciator
+   3358  SLOG2          SOUND seq=660 v217l Ventricular tachycardia, lease ran out +5131 ms

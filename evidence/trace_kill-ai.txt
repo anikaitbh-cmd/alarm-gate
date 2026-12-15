@@ -1,0 +1,12 @@
+us since the AI thread was destroyed
+      0  THDESTROY      ai_srv tid:1
+    709  SND_MESSAGE    rcvid:0x00000003 arbiter
+    717  THRUNNING      arbiter tid:1 priority:29 policy:1
+    733  REC_MESSAGE    rcvid:0x00000003 arbiter
+    757  SND_MESSAGE    rcvid:0x00010002 arbiter
+    944  SLOG2          ai_srv is gone during a hold
+    970  SND_MESSAGE    rcvid:0x00000002 annunciator
+    988  THREPLY        arbiter tid:1 priority:29 policy:1
+    993  THRUNNING      annunciator tid:1 priority:29 policy:1
+   1019  REC_MESSAGE    rcvid:0x00000002 annunciator
+   1184  SLOG2          SOUND seq=659 v217l Ventricular tachycardia, AI process died +4076 ms

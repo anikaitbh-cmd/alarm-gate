@@ -1,0 +1,27 @@
+fault,run,held_ms,fault_to_sound_ms,outcome,why
+kill-arbiter,1,4062,3,SOUNDING,arbiter died
+kill-arbiter,2,1985,3,SOUNDING,arbiter died
+kill-arbiter,3,1841,4,SOUNDING,arbiter died
+kill-arbiter,4,4725,4,SOUNDING,arbiter died
+kill-arbiter,5,4765,3,SOUNDING,arbiter died
+kill-arbiter,6,1855,2,SOUNDING,arbiter died
+kill-arbiter,7,1241,4,SOUNDING,arbiter died
+kill-arbiter,8,3632,3,SOUNDING,arbiter died
+kill-arbiter,9,3443,2,SOUNDING,arbiter died
+kill-arbiter,10,4805,2,SOUNDING,arbiter died
+kill-arbiter,11,3484,3,SOUNDING,arbiter died
+kill-arbiter,12,4489,3,SOUNDING,arbiter died
+kill-arbiter,13,805,3,SOUNDING,arbiter died
+kill-arbiter,14,3782,3,SOUNDING,arbiter died
+kill-arbiter,15,1452,2,SOUNDING,arbiter died
+kill-arbiter,16,4756,3,SOUNDING,arbiter died
+kill-arbiter,17,3316,5,SOUNDING,arbiter died
+kill-arbiter,18,3907,2,SOUNDING,arbiter died
+kill-arbiter,19,3367,3,SOUNDING,arbiter died
+kill-arbiter,20,3777,3,SOUNDING,arbiter died
+kill-arbiter,21,5181,3,SOUNDING,arbiter died
+kill-arbiter,22,1206,3,SOUNDING,arbiter died
+kill-arbiter,23,3221,2,SOUNDING,arbiter died
+kill-arbiter,24,2037,3,SOUNDING,arbiter died
+kill-arbiter,25,3100,3,SOUNDING,arbiter died
+# 0 of 25 did not sound

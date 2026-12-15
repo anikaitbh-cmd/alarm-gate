@@ -1,0 +1,42 @@
+# Alarm Gate's security policy. The kernel enforces abilities and channels; the resource managers check the custom classes.
+#
+# Read ai_t first. The AI may open a channel to three things: the logger, the patient's waveforms and the arbiter.
+# /dev/alarm is served on the annunciator's channel, so for the AI the alarm is not forbidden, it is unreachable.
+
+type annunciator_t; type arbiter_t; type bedside_t; type wavemgr_t; type ai_t; type gateway_t;
+
+class alarm { raise control ack };      # checked by the annunciator on every request
+class gate { infer alarm };             # checked by the arbiter on every request
+
+# The kernel caps ordinary priorities at 29 (procnto -P 30). Only the four processes that carry the alarm may go
+# higher, so nothing else can starve them of the CPU.
+
+allow_attach annunciator_t /dev/alarm;
+allow annunciator_t self:ability { nonroot pathspace prot_exec map_fixed public_channel mem_lock priority:30-45 channel_connect:slogger_t };
+
+allow_attach arbiter_t /dev/alarmgate;
+allow arbiter_t self:ability { nonroot pathspace prot_exec map_fixed public_channel mem_lock priority:30-42 channel_connect:slogger_t,annunciator_t };
+allow arbiter_t annunciator_t:alarm { control };
+
+allow bedside_t self:ability { nonroot prot_exec map_fixed mem_lock priority:30-40 channel_connect:slogger_t,annunciator_t,arbiter_t,wavemgr_t };
+allow bedside_t annunciator_t:alarm { raise };
+allow bedside_t arbiter_t:gate { alarm };
+
+allow_attach wavemgr_t /dev/patient/...;
+allow wavemgr_t self:ability { nonroot pathspace prot_exec map_fixed public_channel mem_lock priority:30-38 channel_connect:slogger_t,devb_t };
+
+allow ai_t self:ability { nonroot prot_exec map_fixed channel_connect:slogger_t,arbiter_t,wavemgr_t };
+allow ai_t arbiter_t:gate { infer };
+
+allow gateway_t self:ability { nonroot prot_exec map_fixed network/jailroot channel_connect:io_sock_t,annunciator_t,arbiter_t,wavemgr_t };
+allow gateway_t annunciator_t:alarm { ack };
+
+# Waveforms are read-only to everyone; only the gateway's group may pick the next patient.
+mount_point 501:501 { u::rw g::rw o::rw } /dev/alarm;
+mount_point 502:502 { u::rw g::rw o::rw } /dev/alarmgate;
+mount_point 503:503 { u::r g::r o::r } /dev/patient/abp;
+mount_point 503:503 { u::r g::r o::r } /dev/patient/ppg;
+mount_point 503:503 { u::r g::r o::r } /dev/patient/ecg1;
+mount_point 503:503 { u::r g::r o::r } /dev/patient/ecg2;
+mount_point 503:504 { u::r g::r } /dev/patient/event;
+mount_point 503:506 { u::r g::rw } /dev/patient/ctl;

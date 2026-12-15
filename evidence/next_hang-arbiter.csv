@@ -1,0 +1,12 @@
+fault,run,second_alarm,alarm_to_sound_ms,why
+hang-arbiter,1,SOUNDING,902,lease ran out
+hang-arbiter,2,SOUNDING,902,lease ran out
+hang-arbiter,3,SOUNDING,902,lease ran out
+hang-arbiter,4,SOUNDING,902,lease ran out
+hang-arbiter,5,SOUNDING,904,lease ran out
+hang-arbiter,6,SOUNDING,902,lease ran out
+hang-arbiter,7,SOUNDING,903,lease ran out
+hang-arbiter,8,SOUNDING,901,lease ran out
+hang-arbiter,9,SOUNDING,903,lease ran out
+hang-arbiter,10,SOUNDING,903,lease ran out
+# 0 of 10 did not sound

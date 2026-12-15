@@ -1,0 +1,22 @@
+fault,run,held_ms,fault_to_sound_ms,outcome,why
+hog-ai,1,4062,754,SOUNDING,AI answered late
+hog-ai,2,1983,825,SOUNDING,AI answered late
+hog-ai,3,1831,977,SOUNDING,AI answered late
+hog-ai,4,4726,1090,SOUNDING,AI answered late
+hog-ai,5,4762,1051,SOUNDING,AI answered late
+hog-ai,6,1858,952,SOUNDING,AI answered late
+hog-ai,7,1235,572,SOUNDING,AI answered late
+hog-ai,8,3629,1184,SOUNDING,AI answered late
+hog-ai,9,3436,377,SOUNDING,AI answered late
+hog-ai,10,4814,1006,SOUNDING,AI answered late
+hog-ai,11,3478,335,SOUNDING,AI answered late
+hog-ai,12,4493,321,SOUNDING,AI answered late
+hog-ai,13,808,998,SOUNDING,AI answered late
+hog-ai,14,3778,1042,SOUNDING,AI answered late
+hog-ai,15,1456,353,SOUNDING,AI answered late
+hog-ai,16,4752,1064,SOUNDING,AI answered late
+hog-ai,17,3310,500,SOUNDING,AI answered late
+hog-ai,18,3906,909,SOUNDING,AI answered late
+hog-ai,19,3361,453,SOUNDING,AI answered late
+hog-ai,20,3787,1027,SOUNDING,AI answered late
+# 0 of 20 did not sound

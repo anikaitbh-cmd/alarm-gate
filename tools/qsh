@@ -1,0 +1,3 @@
+#!/bin/sh
+# Run a command in QNX's Docker build container (it mounts your home folder). Run from the repo root, which must be under $HOME.
+exec docker exec -w "/home/$(id -un)${PWD#"$HOME"}" "${QNX_CONTAINER:-qnx-build}" bash -c "source ~/qnx800/qnxsdp-env.sh >/dev/null; $*"

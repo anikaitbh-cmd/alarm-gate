@@ -1,0 +1,4 @@
+#!/bin/sh
+# replace binaries in the running VM and restart Alarm Gate (dev loop; no image rebuild)
+cd "$(dirname "$0")/.." && tar cf - -C build annunciator arbiter bedside wavemgr ai_srv gatewayd agtool -C ../vm start.sh | tools/vm '
+rm -f /data/alarmgate/run; slay -f annunciator arbiter bedside wavemgr ai_srv gatewayd >/dev/null 2>&1; sleep 2; mkdir -p /data/ag; cd /data/ag && tar xf - && chmod 755 * && A=/data/ag nohup ./start.sh >/data/ag/log 2>&1 </dev/null; sleep 1; cat /data/ag/log'

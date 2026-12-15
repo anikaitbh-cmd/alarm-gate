@@ -1,0 +1,41 @@
+fault,run,screen,sounded_ms_after_alarm,reason,lost_connection
+freeze-arbiter,1,SOUNDING,1988,lease ran out,False
+freeze-arbiter,2,SOUNDING,3989,lease ran out,False
+freeze-arbiter,3,SOUNDING,2017,lease ran out,False
+freeze-arbiter,4,SOUNDING,2987,lease ran out,False
+freeze-arbiter,5,SOUNDING,1992,lease ran out,False
+freeze-arbiter,6,SOUNDING,2989,lease ran out,False
+freeze-arbiter,7,SOUNDING,2990,lease ran out,False
+freeze-arbiter,8,SOUNDING,2989,lease ran out,False
+freeze-arbiter,9,SOUNDING,2987,lease ran out,False
+freeze-arbiter,10,SOUNDING,1993,lease ran out,False
+kill-arbiter,1,SOUNDING,888,arbiter died,False
+kill-arbiter,2,SOUNDING,2639,arbiter died,False
+kill-arbiter,3,SOUNDING,696,arbiter died,False
+kill-arbiter,4,SOUNDING,2151,arbiter died,False
+kill-arbiter,5,SOUNDING,2352,arbiter died,False
+kill-arbiter,6,SOUNDING,2965,arbiter died,False
+kill-arbiter,7,SOUNDING,904,lease ran out,False
+kill-arbiter,8,SOUNDING,2426,arbiter died,False
+kill-arbiter,9,SOUNDING,1735,arbiter died,False
+kill-arbiter,10,SOUNDING,1441,arbiter died,False
+freeze-ai,1,SOUNDING,3807,AI answered late,False
+freeze-ai,2,SOUNDING,1806,AI answered late,False
+freeze-ai,3,SOUNDING,2806,AI answered late,False
+freeze-ai,4,SOUNDING,1807,AI answered late,False
+freeze-ai,5,SOUNDING,1806,AI answered late,False
+freeze-ai,6,SOUNDING,1806,AI answered late,False
+freeze-ai,7,SOUNDING,3811,AI answered late,False
+freeze-ai,8,SOUNDING,803,AI answered late,False
+freeze-ai,9,SOUNDING,2808,AI answered late,False
+freeze-ai,10,SOUNDING,1804,AI answered late,False
+kill-ai,1,SOUNDING,2236,AI process died,False
+kill-ai,2,SOUNDING,693,AI process died,False
+kill-ai,3,SOUNDING,2763,AI process died,False
+kill-ai,4,SOUNDING,1455,AI process died,False
+kill-ai,5,SOUNDING,2342,AI process died,False
+kill-ai,6,SOUNDING,2545,AI process died,False
+kill-ai,7,SOUNDING,2852,AI process died,False
+kill-ai,8,SOUNDING,1462,AI process died,False
+kill-ai,9,SOUNDING,1923,AI process died,False
+kill-ai,10,SOUNDING,1472,AI process died,False

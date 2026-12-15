@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Alarm Gate</title>
+<style>
+:root{--bg:#04060a;--line:#1d242d;--dim:#8b97a5;--txt:#eef2f6;--ecg:#46e07a;--ecg2:#b6e34a;--abp:#ff6159;--ppg:#58c8f5;--red:#d81f1a;--amber:#ffb81c}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template:48px 96px minmax(0,1fr) 134px/minmax(0,1fr) 318px;overflow:hidden}
+header{grid-column:1/3;display:flex;align-items:center;gap:22px;padding:0 20px;border-bottom:1px solid var(--line)}
+header b{font-size:17px}header .sp{flex:1}select,button{font:inherit;color:var(--txt);background:#121820;border:1px solid #313c49;border-radius:3px;padding:5px 10px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--ppg);outline-offset:1px}button{cursor:pointer}button:active{background:#1d2732}
+#bar{grid-column:1/3;display:flex;align-items:center;padding:0 20px;gap:24px;border-bottom:1px solid var(--line)}
+#bar h1{font-size:40px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}#bar p{font-size:20px;flex:1}
+#bar button{font-size:18px;font-weight:700;padding:12px 24px;background:#fff;color:#111;border:0;display:none}
+.IDLE #bar h1{color:var(--dim);font-weight:400;font-size:26px}.IDLE #bar p{color:var(--dim);font-size:17px}
+.HELD #bar{background:#2b2003;color:var(--amber)}
+.SOUNDING #bar{background:var(--red);color:#fff;animation:fl .5s steps(1) infinite}@keyframes fl{50%{background:#8f0f0c}}
+.UNCONFIRMED #bar{background:var(--amber);color:#171000}.SOUNDING #bar button,.UNCONFIRMED #bar button{display:block}
+.LOST #bar{background:#fff;color:#111;animation:none}
+#waves{position:relative;min-height:0}#waves canvas{position:absolute;inset:0;width:100%;height:100%}
+#num{position:absolute;inset:0 18px 0 20px;display:grid;grid-auto-rows:minmax(0,1fr);pointer-events:none}#num div{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:right}
+#num span{position:absolute;left:0;top:6px;font-size:14px;background:var(--bg);padding-right:6px}#num em{font-style:normal;font-size:15px}#num strong{font-size:58px;font-weight:500;line-height:1}
+aside{grid-row:3/5;grid-column:2;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside h2,#hold h2{font-size:15px;font-weight:700;margin-bottom:8px}aside section{padding:14px 18px;border-bottom:1px solid var(--line)}
+#proc div{display:grid;grid-template-columns:1fr auto;padding:5px 0;color:var(--txt)}#proc h2{display:flex;justify-content:space-between}#proc h2 i{font-weight:400}#proc i{font-style:normal;color:var(--dim)}#proc .dead,#proc .dead i{color:#ff8d87}
+#log{flex:1;min-height:0;overflow:hidden;border:0!important}#log div{padding:7px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;column-gap:8px}
+#log i{font-style:normal;color:var(--dim)}#log .s{color:#ff8d87}#log .u{color:var(--amber)}#log .h{color:var(--txt)}
+#hold{border-top:1px solid var(--line);padding:14px 20px;display:grid;grid-template:auto 1fr/1fr;min-width:0}
+#top{display:flex;align-items:center;gap:16px;height:26px;margin-bottom:10px}#top h2{margin:0;white-space:nowrap}#lease{flex:1;height:12px;background:#151c25;position:relative;overflow:hidden}#lease u{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(0)}#left{width:76px;text-align:right;font-size:20px;color:var(--amber)}
+#checks{display:grid;grid-template-columns:repeat(6,1fr);gap:0}#checks div+div{border-left:0}#checks div{border:1px solid var(--line);padding:9px 12px;position:relative;color:var(--dim);overflow:hidden}
+#checks strong{display:block;font-size:23px;font-weight:500;color:inherit;line-height:1.2}#checks .q{border-color:#3d4a3f;color:#cfe9d5}#checks .r{border-color:var(--red);background:#2a0b0b;color:#ffc2be}
+#tl div{display:grid;grid-template-columns:52px 1fr;padding:4px 0}#tl i{font-style:normal;color:var(--dim)}#tl .s{color:#ff8d87;font-weight:700}#tl .u{color:var(--amber);font-weight:700}#tl:empty{display:none}
+body:not(.HELD) #lease,body:not(.HELD) #left{visibility:hidden}.IDLE #checks{opacity:.55}.LOST #waves,.LOST aside,.LOST #hold{opacity:.3}
+#tl{order:1}#log{order:2}#proc{order:3;border-top:1px solid var(--line);border-bottom:0!important}
+</style></head><body class="IDLE">
+<header><b>Alarm Gate</b><label>Recording <select id="pt"></select></label><button id="load">Replay alarm</button><span class="sp"></span><span id="clock"></span><button id="snd">Sound off</button></header>
+<div id="bar" role="alert"><h1></h1><p></p><button id="ack"></button></div>
+<div id="waves"><canvas></canvas><div id="num"></div></div>
+<aside><section id="proc"><h2>QNX processes</h2></section><section id="tl"></section><section id="log"><h2>Alarms this session</h2></section></aside>
+<div id="hold"><div id="top"><h2></h2><div id="lease"><u></u></div><span id="left"></span></div><div id="checks"></div></div>
+<script>
+const REC={"0":["a103l","a105l","a109l","a123l","a145l","a161l","a163l","a165l","a167l","a171l","a185l","a203l","a219l","a223l","a225l","a239l","a267l","a273l","a279l","a287l","a297l","a301l","a311l","a315l","a345l","a363l","a377l","a385l","a391l","a397l","a429l","a435l","a439l","a443l","a449l","a457l","a461l","a465l","a527l","a539l","a555l","a591l","a599l","a603l","a631l","a639l","a645l","a651l","a653l","a661l","a667l","a673l","a675l","a699l","a705l","a715l","a723l","a735l","a785l","a807l","a819l","a825l","a847l"],"1":["b125l","b183l","b187l","b215l","b227l","b229l","b231l","b265l","b269l","b285l","b299l","b313l","b331l","b339l","b341l","b349l","b379l","b387l","b389l","b451l","b455l","b485l","b487l","b495l","b497l","b515l","b517l","b537l","b553l","b561l","b587l","b617l","b659l","b669l","b681l","b685l","b695l","b703l","b753l","b757l","b835l","b839l","b841l","b849l"],"3":["f121l","f129l","f137l","f189l","f237l","f261l","f281l","f321l","f407l","f415l","f441l","f493l","f499l","f529l","f543l","f545l","f563l","f593l","f605l","f613l","f637l","f657l","f691l","f697l","f751l","f789l","f799l","f829l"],"2":["t107l","t117l","t149l","t151l","t157l","t173l","t175l","t191l","t193l","t195l","t209l","t213l","t235l","t249l","t251l","t263l","t277l","t305l","t333l","t335l","t343l","t351l","t357l","t383l","t393l","t409l","t411l","t413l","t417l","t425l","t445l","t447l","t467l","t469l","t477l","t503l","t507l","t509l","t521l","t547l","t565l","t567l","t577l","t589l","t595l","t665l","t677l","t679l","t683l","t689l","t693l","t707l","t709l","t717l","t719l","t731l","t737l","t739l","t741l","t745l","t747l","t755l","t771l","t777l","t787l","t801l","t817l","t821l"],"4":["v101l","v111l","v113l","v115l","v119l","v127l","v131l","v133l","v135l","v139l","v141l","v143l","v147l","v153l","v155l","v159l","v169l","v177l","v179l","v181l","v197l","v199l","v201l","v205l","v207l","v211l","v217l","v221l","v233l","v241l","v243l","v245l","v247l","v253l","v255l","v257l","v259l","v271l","v275l","v283l","v289l","v291l","v293l","v295l","v303l","v307l","v309l","v317l","v319l","v323l","v325l","v327l","v329l","v337l","v347l","v353l","v355l","v359l","v361l","v365l","v367l","v369l","v371l","v373l","v375l","v381l","v395l","v399l","v401l","v403l","v405l","v419l","v421l","v423l","v427l","v431l","v433l","v437l","v453l","v459l","v463l","v471l","v473l","v475l","v479l","v481l","v483l","v489l","v491l","v501l","v505l","v511l","v513l","v519l","v523l","v525l","v531l","v533l","v535l","v541l","v549l","v551l","v557l","v559l","v569l","v571l","v573l","v575l","v579l","v581l","v583l","v585l","v597l","v601l","v607l","v609l","v611l","v615l","v619l","v621l","v623l","v625l","v627l","v629l","v633l","v635l","v641l","v643l","v647l","v649l","v655l","v663l","v671l","v687l","v701l","v711l","v713l","v721l","v725l","v727l","v729l","v733l","v743l","v749l","v759l","v761l","v763l","v765l","v767l","v769l","v773l","v775l","v779l","v781l","v783l","v791l","v793l","v795l","v797l","v803l","v805l","v809l","v811l","v813l","v815l","v823l","v827l","v831l","v833l","v837l","v843l","v845l"]}, TYPES=["Asystole","Extreme bradycardia","Extreme tachycardia","Ventricular fibrillation","Ventricular tachycardia"];
+const $=s=>document.querySelector(s), FS=250, WIN=8*FS, COL={abp:'#ff6159',ppg:'#58c8f5',e1:'#46e07a',e2:'#b6e34a'};
+let S=null, ch=[0,1,2,3].map(()=>({v:new Map(),lo:0,hi:1,ref:0,on:0,label:''})), play=0, newest=0, leaseAt=0, got=0, log=[], T={}, soundOn=false, ac;
+for(const[t,n]of TYPES.entries()){const g=document.createElement('optgroup');g.label=n;for(const r of REC[t]||[]){const o=document.createElement('option');o.value=o.textContent=r;g.append(o)}$('#pt').append(g)}
+$('#checks').innerHTML='<div></div>'.repeat(6);
+const set=(e,t)=>{if(e.textContent!=t)e.textContent=t};   // rewriting a button between press and release drops the click
+const post=u=>fetch(u,{method:'POST'});
+$('#load').onclick=()=>post(`/load/${$('#pt').value}/290`); $('#pt').onchange=$('#load').onclick; $('#ack').onclick=()=>post('/ack/'+S.alarm.seq);
+$('#snd').onclick=()=>{soundOn=!soundOn;ac??=new AudioContext();ac.resume();$('#snd').textContent=soundOn?'Sound on':'Sound off'};
+/* IEC 60601-1-8 high-priority cardiac burst: ten pulses, c-e-g, g-C, twice */
+let nextBurst=0;const N=[[0,523],[.19,659],[.38,784],[.72,784],[.91,1047]];
+function burst(){const t=ac.currentTime+.02;for(const o of[0,1.45])for(const[d,f]of N)for(const[k,a]of[[1,.22],[2,.09],[3,.05],[4,.03]]){const x=ac.createOscillator(),g=ac.createGain(),s=t+o+d;x.frequency.value=f*k;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(a,s+.02);g.gain.setValueAtTime(a,s+.12);g.gain.linearRampToValueAtTime(0,s+.15);x.connect(g).connect(ac.destination);x.start(s);x.stop(s+.16)}}
+const full={"Asystole":"Asystole","Bradycardia":"Extreme bradycardia","Tachycardia":"Extreme tachycardia","Ventricular flutter/fib":"Ventricular fibrillation","Ventricular tachycardia":"Ventricular tachycardia"};
+const why={"AI says real":"AI says this one looks real.","AI answered late":"AI answered late.","AI process died":"AI stopped running.","AI not running":"AI is not running.","AI answer malformed":"AI sent a bad answer.","lease ran out":"Silence expired.","arbiter died":"Arbiter stopped running.","hold limit reached":"Hold limit reached."}, NEVER='type is never quieted';
+function on(d){
+  got=performance.now(); S=d; const a=d.alarm;
+  if(d.fresh){ch.forEach(c=>{c.v.clear();c.ref=0;c.hi=c.lo=0});play=Math.max(0,d.now-40)}
+  newest=d.now; d.waves.forEach((w,i)=>{const c=ch[i];c.on=w.on;c.label=w.label;w.v.forEach((x,k)=>c.v.set(w.at+k,x));if(c.v.size>WIN+1500)for(const k of c.v.keys()){if(k<d.now-WIN-200)c.v.delete(k);else break}});
+  leaseAt=got+a.lease; if(document.body.className!=a.phase)document.body.className=a.phase;
+  const n=full[a.type]||a.type, h=$('#bar h1'), p=$('#bar p'), s=x=>(x/1000).toFixed(1)+' s';
+  if(a.phase=='IDLE'){h.textContent='No alarm';p.textContent=d.ai?'':'AI is off. Alarms sound as normal.'}
+  else{h.textContent=n;p.textContent=a.phase=='HELD'?'Silent while the AI checks it.':a.phase=='SOUNDING'?a.why==NEVER?n+' always sounds right away.':why[a.why]+(a.sound>0?` Sounded after ${s(a.sound)}.`:''):'Unconfirmed and silent. A nurse has to clear it.'}
+  set($('#ack'),a.phase=='UNCONFIRMED'?'Clear':'Acknowledge');
+  $('#top h2').textContent=a.phase=='HELD'?'Sounds in':a.phase=='UNCONFIRMED'?'AI said false alarm 6 of 6 times':a.phase=='SOUNDING'?(d.checks.length?'Checks before it sounded':a.why==NEVER?'Sounded without a check':'No check finished'):d.checks.length?'Last alarm':'AI checks';
+  [...$('#checks').children].forEach((e,i)=>{const c=d.checks[i];e.className=c&&c.ms>=0?(c.ok==1?'q':'r'):'';e.innerHTML=c?(c.ok<0?`<strong>No answer</strong>`:`<strong>${c.ok==1?'False alarm':'Looks real'}</strong>answered in ${c.ms} ms`):`Check ${i+1}`});
+  $('#proc').innerHTML='<h2>QNX processes<i>priority</i></h2>'+[['annunciator',45,d.annunciator,'owns the alarm and lease'],['arbiter',42,d.arbiter,'renews the lease'],['ai_srv',10,d.ai,'untrusted AI']].map(([n,p,o,w])=>`<div class="${o?'':'dead'}"><span>${n} <i>${o?w:n=='arbiter'?'not answering':'not running'}</i></span><i>${p}</i></div>`).join('');
+  if(a.seq&&a.phase!='IDLE'){let e=log.find(x=>x.q==a.seq);if(!e)log.unshift(e={q:a.seq,r:a.record,n});e.p=a.phase;e.y=a.why;e.s=a.sound;log.length=Math.min(log.length,12)}
+  $('#log').innerHTML='<h2>Alarms this session</h2>'+log.map(e=>`<div><span>${e.n}</span><i>${e.r}</i><span class="${e.p[0].toLowerCase()}">${e.p=='HELD'?'Checking':e.p=='SOUNDING'?'Sounded: '+(e.y=='type is never quieted'?'never held':e.y):'Silent, unconfirmed'}</span><i>${e.s>=0&&e.p=='SOUNDING'?s(e.s):''}</i></div>`).join('');
+  if(a.seq&&a.phase!='IDLE'){
+    if(T.q!=a.seq)T={q:a.seq,n:0,e:[[0,'Alarm on screen','']],end:0,mid:a.age>900};
+    for(;T.n<d.checks.length&&d.checks[T.n].ok>=0;T.n++)T.e.push([T.mid?null:a.phase=='SOUNDING'?Math.min(a.age,a.sound):a.age,`Check ${T.n+1}: ${d.checks[T.n].ok==1?'false alarm':'looks real'}`,'']);
+    if(!T.end&&a.phase!='HELD'){T.end=1;a.phase=='SOUNDING'?T.e.push(...(a.why=='AI says real'?[]:[[a.sound,a.why==NEVER?'This type is never held':a.why[0].toUpperCase()+a.why.slice(1),'']]),[a.sound,'Alarm sounds','s']):T.e.push([T.mid?null:a.age,'Unconfirmed, stays silent','u'])}T.mid=false;
+    $('#tl').innerHTML='<h2>This alarm</h2>'+T.e.map(([t,x,c])=>`<div><i>${t==null?'':s(t)}</i><span class="${c}">${x}</span></div>`).join('')}
+  else if(a.phase=='IDLE'){const x=$('#tl h2');if(x)x.textContent='Last alarm'}
+  if(a.record&&document.activeElement!=$('#pt'))$('#pt').value=a.phase=='IDLE'?$('#pt').value:a.record;
+  const k=a.phase=='IDLE'?null:d.checks.filter(c=>c.ms>=0).at(-1), rows=d.waves.map((w,i)=>[w,i]).filter(([w])=>w.on).sort(order);
+  const first=p=>rows.find(([w,i])=>isP(w.label)==p&&!flat(ch[i])), hr=first(false), pu=first(true);
+  $('#num').innerHTML=rows.map(r=>{const[w,i]=r,v=r==hr?k?.ecg:r==pu?k?.pulse:0;return`<div style="color:${color(w.label,i)}"><span>${name(w.label)}</span>${r==hr||r==pu?`<strong>${v>0?v:'--'}</strong><em>${r==hr?'Heart rate':'Pulse'}</em>`:flat(ch[i])?'<em>No signal</em>':''}</div>`}).join('');
+  $('#clock').textContent=`Replay at ${Math.floor(d.now/FS/60)}:${String(Math.floor(d.now/FS)%60).padStart(2,'0')}`;
+}
+const flat=c=>{let a=null,n=0;for(const v of c.v.values()){if(v<=-32768)continue;a??=v;if(Math.abs(v-a)>2)return false;n++}return true};
+const name=l=>/ABP/i.test(l)?'Blood pressure':isP(l)?'Pulse (finger)':'ECG '+l;
+const isP=l=>/ABP|PLETH|PPG/i.test(l), order=([a],[b])=>isP(a.label)-isP(b.label), color=(l,i)=>/ABP/i.test(l)?COL.abp:isP(l)?COL.ppg:i==2?COL.e1:COL.e2;
+const cv=$('canvas'),g=cv.getContext('2d');let prev=performance.now();
+function draw(t){
+  const dt=(t-prev)/1000;prev=t;const r=cv.getBoundingClientRect(),D=devicePixelRatio;if(cv.width!=r.width*D|0||cv.height!=r.height*D|0){cv.width=r.width*D;cv.height=r.height*D}
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,r.width,r.height);const lost=t-got>1500||S&&!S.annunciator;if(lost&&got){document.body.className='LOST';$('#bar h1').textContent='No data from the monitor';$('#bar p').textContent='This screen lost its connection. Check the patient.'}
+  play+=dt*FS;const tgt=newest-35;if(tgt-play>FS)play=tgt;play+=Math.max(-2,Math.min(8,(tgt-play)*.08));if(play>newest)play=newest;
+  const rows=ch.map((c,i)=>[c,i]).filter(([c])=>c.on).sort(order),H=r.height/(rows.length||1),W=r.width-190;
+  rows.forEach(([c,i],n)=>{
+    const a=[];for(let k=Math.max(0,(play|0)-WIN+120);k<=play;k++){const v=c.v.get(k);a.push(v==null||v<=-32768?null:v)}
+    const z=a.filter(x=>x!=null).sort((x,y)=>x-y);if(z.length>50){let lo=z[z.length*.004|0],hi=z[z.length*.996|0];c.ref=Math.max(c.ref*.9995,hi-lo);const m=Math.max(hi-lo,c.ref*.45,1),mid=(hi+lo)/2,e=c.hi>c.lo?.08:1;c.lo+=(mid-m/2-c.lo)*e;c.hi+=(mid+m/2-c.hi)*e}
+    if(n){g.fillStyle='#1d242d';g.fillRect(0,n*H,r.width,1)}
+    g.strokeStyle=color(c.label,i);g.lineWidth=2;g.lineJoin='round';g.beginPath();let pen=false,px=-1;const s0=Math.max(0,(play|0)-WIN+120);
+    a.forEach((v,k)=>{const x=((s0+k)%WIN)/WIN*W+20;if(v==null||x<px)pen=false;px=x;if(v==null)return;const y=n*H+H*.93-(v-c.lo)/(c.hi-c.lo||1)*H*.7,Y=Math.max(n*H+4,Math.min((n+1)*H-4,y));pen?g.lineTo(x,Y):g.moveTo(x,Y);pen=true});g.stroke();
+    const x=(play%WIN)/WIN*W+20;g.fillStyle=color(c.label,i);const v=a.at(-1);if(v!=null)g.fillRect(x-2,n*H+H*.93-(v-c.lo)/(c.hi-c.lo||1)*H*.7-2,4,4)
+  });
+  const L=S&&S.alarm.phase=='HELD'?Math.max(0,leaseAt-t):0;$('#lease u').style.transform=`scaleX(${Math.min(1,L/1400)})`;$('#left').textContent=L?(L/1000).toFixed(1)+' s':'';
+  if(soundOn&&ac&&(lost&&got||S?.alarm.phase=='SOUNDING')){if(t>nextBurst){burst();nextBurst=t+4500}}else nextBurst=0;
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);const es=new EventSource('/stream');es.onmessage=e=>on(JSON.parse(e.data));
+</script></body></html>

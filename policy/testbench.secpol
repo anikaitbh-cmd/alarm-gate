@@ -1,0 +1,12 @@
+# The test bench: a root shell over ssh that can start processes under any of our types, kill them and trace them.
+# It is how the attack and fault tests are run. Leave this file out of a shipped image.
+allow user_root_t self:ability {
+    nonroot setuid setgid fork spawn spawn_setuid spawn_setgid prot_exec map_fixed pgrp signal session trace
+    priority:30-50 xprocess_query xprocess_debug network/jailroot iofunc/chown
+    channel_connect:slogger_t,devb_t,pipe_t,io_sock_t,random_t,annunciator_t,arbiter_t,wavemgr_t
+    settypeid:annunciator_t,arbiter_t,wavemgr_t,bedside_t,ai_t,gateway_t
+};
+# the compiler insists we spell out what the shell could gain by becoming one of those types
+allow user_root_t self:ability { gain_priv:mem_lock,pathspace,public_channel,priority
+    gain_priv:alarm:raise:annunciator_t,alarm:control:annunciator_t,alarm:ack:annunciator_t,gate:infer:arbiter_t,gate:alarm:arbiter_t };
+allow sshd_t self:ability { gain_priv:spawn_setuid,spawn_setgid,priority,session,trace,signal,xprocess_query,xprocess_debug,channel_connect,settypeid,iofunc/chown };

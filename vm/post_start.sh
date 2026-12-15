@@ -1,0 +1,1 @@
+/system/alarmgate/start.sh

@@ -1,0 +1,27 @@
+fault,run,held_ms,fault_to_sound_ms,outcome,why
+hang-ai,1,4075,743,SOUNDING,AI answered late
+hang-ai,2,1986,824,SOUNDING,AI answered late
+hang-ai,3,1840,969,SOUNDING,AI answered late
+hang-ai,4,4724,1093,SOUNDING,AI answered late
+hang-ai,5,4765,1050,SOUNDING,AI answered late
+hang-ai,6,1856,958,SOUNDING,AI answered late
+hang-ai,7,1237,571,SOUNDING,AI answered late
+hang-ai,8,3632,1186,SOUNDING,AI answered late
+hang-ai,9,3440,371,SOUNDING,AI answered late
+hang-ai,10,4807,1005,SOUNDING,AI answered late
+hang-ai,11,3480,333,SOUNDING,AI answered late
+hang-ai,12,4498,319,SOUNDING,AI answered late
+hang-ai,13,798,1008,SOUNDING,AI answered late
+hang-ai,14,3770,1044,SOUNDING,AI answered late
+hang-ai,15,1453,356,SOUNDING,AI answered late
+hang-ai,16,4755,1068,SOUNDING,AI answered late
+hang-ai,17,3315,496,SOUNDING,AI answered late
+hang-ai,18,3913,900,SOUNDING,AI answered late
+hang-ai,19,3372,441,SOUNDING,AI answered late
+hang-ai,20,3779,1034,SOUNDING,AI answered late
+hang-ai,21,5193,625,SOUNDING,AI answered late
+hang-ai,22,1202,607,SOUNDING,AI answered late
+hang-ai,23,3230,583,SOUNDING,AI answered late
+hang-ai,24,2031,778,SOUNDING,AI answered late
+hang-ai,25,3096,716,SOUNDING,AI answered late
+# 0 of 25 did not sound
